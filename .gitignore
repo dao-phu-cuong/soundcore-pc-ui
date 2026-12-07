@@ -1,0 +1,19 @@
+# Python & Build Artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+build/
+dist/
+*.log
+
+# External OpenSCQ30 CLI binary (downloaded automatically via scripts/download_cli.py)
+openscq30-cli.exe
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

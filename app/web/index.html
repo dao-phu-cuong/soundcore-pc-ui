@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soundcore PC</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="phone-shell">
+
+    <!-- ===================================================== -->
+    <!-- SCREEN 1: THIẾT BỊ CỦA TÔI (Reference Screenshot #1)  -->
+    <!-- ===================================================== -->
+    <section class="screen" id="screen-devices">
+      <header class="top-bar devices-bar">
+        <h1 class="page-heading">Thiết bị của tôi</h1>
+        <div class="bar-icons">
+          <button class="bar-icon-btn" id="devRescanBtn" title="Quét lại Bluetooth" aria-label="Quét lại Bluetooth">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
+              <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
+            </svg>
+          </button>
+          <button class="bar-icon-btn" id="devOpenBtBtn" title="Mở Cài đặt Bluetooth Windows" aria-label="Mở Bluetooth Windows">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="screen-body devices-body">
+        <div class="device-cards-list" id="deviceCardsList"></div>
+
+        <button class="add-device-card" id="addDeviceBtn">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="12" y1="5" x2="12" y2="19"/>
+            <line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+          <span>Thêm thiết bị</span>
+        </button>
+      </div>
+
+      <!-- Bottom Nav Bar (Reference Screenshot #1) -->
+      <nav class="bottom-nav" aria-label="Thanh điều hướng dưới">
+        <button class="bnav-btn active" id="bnavHome" title="Thiết bị của tôi">
+          <span class="bnav-home-pill">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+              <path d="M12 3.3 4.2 9.6A1.5 1.5 0 0 0 3.6 10.8V19a2 2 0 0 0 2 2h12.8a2 2 0 0 0 2-2v-8.2a1.5 1.5 0 0 0-.6-1.2L12 3.3zm-3 12.7h6v2H9v-2z"/>
+            </svg>
+          </span>
+        </button>
+        <button class="bnav-btn" id="bnavPresets" title="Chế độ nhanh 1 chạm">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <rect x="4" y="4" width="16" height="16" rx="4" fill="currentColor" fill-opacity="0.14"/>
+            <line x1="8.5" y1="10" x2="8.5" y2="15"/>
+            <line x1="12" y1="8" x2="12" y2="16"/>
+            <line x1="15.5" y1="11" x2="15.5" y2="15"/>
+          </svg>
+        </button>
+        <button class="bnav-btn" id="bnavActiveOrb" title="Mở tai nghe đang kết nối">
+          <span class="bnav-orb"></span>
+        </button>
+        <button class="bnav-btn" id="bnavBluetooth" title="Mở Bluetooth Windows">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6.5 6.5 17.5 17.5 12 22 12 2 17.5 6.5 6.5 17.5"/>
+          </svg>
+        </button>
+        <button class="bnav-btn" id="bnavAppSettings" title="Cài đặt ứng dụng">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M5 20a7 7 0 0 1 14 0z"/>
+          </svg>
+        </button>
+      </nav>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- SCREEN 2: TRANG CHÍNH TAI NGHE (Reference #2 & #3)    -->
+    <!-- ===================================================== -->
+    <section class="screen active" id="screen-home">
+      <header class="top-bar">
+        <button class="bar-icon-btn" id="homeBackBtn" title="Danh sách thiết bị" aria-label="Quay lại">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+        </button>
+
+        <div class="sync-indicator hidden" id="syncBadge">
+          <span class="sync-dot"></span>
+          <span id="syncText">Đang đồng bộ...</span>
+        </div>
+
+        <div class="bar-icons">
+          <button class="bar-icon-btn" id="homePinBtn" title="Ghim cửa sổ luôn nổi trên cùng" aria-label="Ghim cửa sổ">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 17v5"/>
+              <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16h14v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/>
+            </svg>
+          </button>
+          <button class="bar-icon-btn" id="homeRefreshBtn" title="Đồng bộ lại tai nghe (F5)" aria-label="Đồng bộ lại">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/>
+            </svg>
+          </button>
+          <button class="bar-icon-btn" id="homeSettingsBtn" title="Cài đặt tai nghe" aria-label="Cài đặt">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="screen-body home-body">
+        <!-- Connection Error Card (Only visible when disconnected) -->
+        <div class="offline-card hidden" id="offlineCard">
+          <div class="offline-title" id="offlineTitle">Chưa kết nối tới tai nghe</div>
+          <div class="offline-msg" id="offlineMsg">Hãy lấy tai nghe ra khỏi hộp sạc và kết nối trong Bluetooth Windows.</div>
+          <div class="offline-actions">
+            <button class="pill-btn ghost" id="offlineBtBtn">Mở Bluetooth</button>
+            <button class="pill-btn cyan" id="offlineRetryBtn">Kết nối lại</button>
+          </div>
+        </div>
+
+        <!-- Product Hero Showcase -->
+        <div class="hero-stage">
+          <img id="homeHeroImg" class="hero-earbud-img" src="assets/r60i_hero.png" alt="Soundcore R60i NC" />
+          <h2 class="hero-model-name" id="homeModelName">R60i NC</h2>
+
+          <div class="battery-row">
+            <div class="bat-unit">
+              <div class="bat-label-line">
+                <span class="bat-circle">L</span>
+                <span class="bat-pct" id="batLeftText">--%</span>
+              </div>
+              <div class="bat-track"><div class="bat-green" id="batLeftBar"></div></div>
+            </div>
+
+            <div class="bat-unit">
+              <div class="bat-label-line">
+                <span class="bat-circle">R</span>
+                <span class="bat-pct" id="batRightText">--%</span>
+              </div>
+              <div class="bat-track"><div class="bat-green" id="batRightBar"></div></div>
+            </div>
+
+            <div class="bat-unit hidden" id="batCaseUnit">
+              <div class="bat-label-line">
+                <span class="bat-case-icon" aria-hidden="true">
+                  <svg viewBox="0 0 16 14" width="15" height="13" fill="none" stroke="currentColor" stroke-width="1.3">
+                    <rect x="1" y="1" width="14" height="12" rx="4"/>
+                    <line x1="1" y1="5.5" x2="15" y2="5.5"/>
+                  </svg>
+                </span>
+                <span class="bat-pct" id="batCaseText">--%</span>
+              </div>
+              <div class="bat-track"><div class="bat-green" id="batCaseBar"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Presets Banner (matches "Mẹo sử dụng >" rounded card) -->
+        <div class="sc-card quick-strip-card" id="openQuickPresetsCard">
+          <div class="quick-strip-left">
+            <span class="quick-strip-title">Chế độ nhanh</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="muted-chev">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </div>
+          <span class="quick-active-tag" id="quickPresetBadge">1 chạm</span>
+        </div>
+
+        <!-- AMBIENT SOUND CARD (Exact Screenshot #2) -->
+        <div class="sc-card anc-card">
+          <div class="card-section-header">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="4" y1="10" x2="4" y2="14"/>
+              <line x1="8" y1="7" x2="8" y2="17"/>
+              <line x1="12" y1="4" x2="12" y2="20"/>
+              <line x1="16" y1="7" x2="16" y2="17"/>
+              <line x1="20" y1="10" x2="20" y2="14"/>
+            </svg>
+            <span>Âm thanh xung quanh</span>
+          </div>
+
+          <div class="anc-circles-row" id="ambientCircles">
+            <button class="anc-circle-btn active" data-mode="NoiseCanceling">
+              <span class="anc-orb">
+                <svg viewBox="0 0 36 36" width="28" height="28" fill="none">
+                  <path d="M8 20a10 10 0 0 1 20 0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                  <circle cx="18" cy="17" r="4.2" fill="currentColor"/>
+                  <path d="M11.5 27.5c0-3.2 2.9-5.5 6.5-5.5s6.5 2.3 6.5 5.5" fill="currentColor"/>
+                </svg>
+              </span>
+              <span class="anc-circle-label">Chống ồn</span>
+            </button>
+
+            <button class="anc-circle-btn" data-mode="Normal">
+              <span class="anc-orb">
+                <svg viewBox="0 0 36 36" width="28" height="28" fill="none">
+                  <path d="M9.5 19.5a8.5 8.5 0 0 1 17 0" stroke="currentColor" stroke-width="1.4" stroke-opacity="0.55" stroke-linecap="round"/>
+                  <circle cx="18" cy="17" r="4.2" fill="currentColor"/>
+                  <path d="M11.5 27.5c0-3.2 2.9-5.5 6.5-5.5s6.5 2.3 6.5 5.5" fill="currentColor"/>
+                </svg>
+              </span>
+              <span class="anc-circle-label">Bình thường</span>
+            </button>
+
+            <button class="anc-circle-btn" data-mode="Transparency">
+              <span class="anc-orb">
+                <svg viewBox="0 0 36 36" width="28" height="28" fill="none">
+                  <path d="M8 20a10 10 0 0 1 20 0" stroke="currentColor" stroke-width="2.3" stroke-dasharray="2.4 3.2" stroke-linecap="round"/>
+                  <circle cx="18" cy="17" r="4.2" fill="currentColor"/>
+                  <path d="M11.5 27.5c0-3.2 2.9-5.5 6.5-5.5s6.5 2.3 6.5 5.5" fill="currentColor"/>
+                </svg>
+              </span>
+              <span class="anc-circle-label">Xuyên âm</span>
+            </button>
+          </div>
+
+          <!-- Inner Rows for Noise Canceling -->
+          <div class="inner-rows" id="ancInnerRows">
+            <button class="inner-row clickable" id="openNcModeSheetBtn">
+              <span class="inner-label">Chế độ</span>
+              <span class="inner-right">
+                <span class="inner-val" id="ncModeSummaryText">Chế độ thủ công Lv(5)</span>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 18 15 12 9 6"/>
+                </svg>
+              </span>
+            </button>
+
+            <div class="inner-row hidden" id="rtAdaptiveInnerRow">
+              <span class="inner-label">
+                ANC thích ứng thời gian thực
+                <span class="info-i" title="Tự quét và điều chỉnh độ chống ồn liên tục theo môi trường">i</span>
+              </span>
+              <input type="checkbox" class="sc-switch" id="rtAdaptiveSwitch" />
+            </div>
+
+            <div class="inner-row" id="windNoiseInnerRow">
+              <span class="inner-label">
+                Giảm tiếng gió
+                <span class="info-i" id="windInfoTip" title="Giảm tiếng gió ù thổi vào micro chống ồn">i</span>
+              </span>
+              <input type="checkbox" class="sc-switch" id="windNoiseSwitch" />
+            </div>
+          </div>
+
+          <!-- Inner Rows for Transparency -->
+          <div class="inner-rows hidden" id="transparencyInnerRows">
+            <button class="inner-row clickable hidden" id="openTransModeSheetBtn">
+              <span class="inner-label">Chế độ xuyên âm</span>
+              <span class="inner-right">
+                <span class="inner-val" id="transModeSummaryText">Hoàn toàn trong suốt</span>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 18 15 12 9 6"/>
+                </svg>
+              </span>
+            </button>
+            <div class="inner-row hidden" id="transSimpleNoteRow">
+              <span class="inner-val">Đang bật chế độ Xuyên âm môi trường</span>
+            </div>
+          </div>
+
+          <!-- Inner Row for Normal -->
+          <div class="inner-rows hidden" id="normalInnerRows">
+            <div class="inner-row">
+              <span class="inner-val">Tắt Chống ồn &amp; Xuyên âm để tiết kiệm pin tối đa</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- SOUND EFFECTS ENTRY CARD (Exact Screenshot #3) -->
+        <button class="sc-card nav-entry-card" id="openSoundFxBtn">
+          <div class="nav-entry-left">
+            <span class="nav-entry-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+                <line x1="6" y1="4" x2="6" y2="20"/>
+                <line x1="12" y1="4" x2="12" y2="20"/>
+                <line x1="18" y1="4" x2="18" y2="20"/>
+                <circle cx="6" cy="9" r="1.8" fill="currentColor"/>
+                <circle cx="12" cy="15" r="1.8" fill="currentColor"/>
+                <circle cx="18" cy="10" r="1.8" fill="currentColor"/>
+              </svg>
+            </span>
+            <div class="nav-entry-text">
+              <div class="nav-entry-title">Hiệu ứng âm thanh</div>
+              <div class="nav-entry-sub" id="homeSoundFxSub">Đặc trưng của Anker</div>
+            </div>
+          </div>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="muted-chev">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </button>
+
+        <!-- CONTROLS ENTRY CARD (Exact Screenshot #3) -->
+        <button class="sc-card nav-entry-card" id="openControlsBtn">
+          <div class="nav-entry-left">
+            <span class="nav-entry-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 11V4.5a1.5 1.5 0 0 1 3 0V11"/>
+                <path d="M15 9.5a1.5 1.5 0 0 1 3 0V13"/>
+                <path d="M18 11.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-2.5a5.5 5.5 0 0 1-4.7-2.6L5.6 14.5a1.5 1.5 0 0 1 2.4-1.8L10 14.5V11"/>
+                <path d="M9.5 6.5a4 4 0 0 1 7.5-1"/>
+              </svg>
+            </span>
+            <div class="nav-entry-text">
+              <div class="nav-entry-title">Điều khiển</div>
+            </div>
+          </div>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="muted-chev">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- SCREEN 3: HIỆU ỨNG ÂM THANH (Reference #4 & #5)       -->
+    <!-- ===================================================== -->
+    <section class="screen" id="screen-sound-fx">
+      <header class="top-bar centered">
+        <button class="bar-icon-btn" id="fxBackBtn" aria-label="Quay lại">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+        </button>
+        <h2 class="top-bar-title">Hiệu ứng âm thanh</h2>
+        <div class="bar-spacer"></div>
+      </header>
+
+      <div class="screen-body fx-body">
+        <!-- Spatial Audio Card (Exact Screenshot #4) -->
+        <div class="sc-card fx-card" id="fxSpatialCard">
+          <div class="fx-card-header" id="fxSpatialHeader">
+            <div class="fx-head-left">
+              <span class="fx-icon">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                  <circle cx="12" cy="12" r="9" stroke-dasharray="42 14"/>
+                  <circle cx="12" cy="12" r="5"/>
+                  <circle cx="12" cy="12" r="1.8" fill="currentColor"/>
+                </svg>
+              </span>
+              <span class="fx-title" id="fxSpatialTitle">Âm thanh không gian</span>
+            </div>
+            <span class="sc-radio" id="fxSpatialRadio"></span>
+          </div>
+
+          <div class="spatial-tiles hidden" id="fxSpatialTiles">
+            <button class="spatial-tile" data-spatial="Music">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18V5l12-2v13"/>
+                <circle cx="6" cy="18" r="3"/>
+                <circle cx="18" cy="16" r="3"/>
+              </svg>
+              <span>Chế độ âm nhạc</span>
+            </button>
+            <button class="spatial-tile" data-spatial="Movie">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2.5"/>
+                <polygon points="10 9 15 12 10 15 10 9" fill="currentColor" stroke="none"/>
+              </svg>
+              <span>Chế độ phim ảnh</span>
+            </button>
+            <button class="spatial-tile" data-spatial="Gaming">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="6" width="20" height="12" rx="4"/>
+                <line x1="6" y1="12" x2="10" y2="12"/>
+                <line x1="8" y1="10" x2="8" y2="14"/>
+                <circle cx="15.5" cy="11" r="1" fill="currentColor"/>
+                <circle cx="17.5" cy="13" r="1" fill="currentColor"/>
+              </svg>
+              <span>Chế độ chơi game</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Default Presets Card (Exact Screenshot #5: Pink -> Cyan Curve & Pill Grid!) -->
+        <div class="sc-card fx-card" id="fxPresetCard">
+          <div class="fx-card-header" id="fxPresetHeader">
+            <div class="fx-head-left">
+              <span class="fx-icon">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="16" rx="3"/>
+                  <line x1="8" y1="16" x2="8" y2="10"/>
+                  <line x1="12" y1="16" x2="12" y2="8"/>
+                  <line x1="16" y1="16" x2="16" y2="12"/>
+                </svg>
+              </span>
+              <div>
+                <div class="fx-title-row">
+                  <span class="fx-title">Mặc định</span>
+                </div>
+                <div class="fx-sub" id="fxPresetCollapsedSub">Đặc trưng của Anker</div>
+              </div>
+            </div>
+            <span class="sc-radio" id="fxPresetRadio"></span>
+          </div>
+
+          <div class="preset-expanded-body" id="fxPresetExpanded">
+            <div class="mini-eq-wave-box">
+              <svg id="miniEqSvg" viewBox="0 0 360 94" aria-label="Đường cong EQ hiện tại">
+                <defs>
+                  <linearGradient id="scPinkCyanLine" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="360" y2="0">
+                    <stop offset="0%" stop-color="#E25CE3"/>
+                    <stop offset="48%" stop-color="#B8A4F5"/>
+                    <stop offset="100%" stop-color="#47E6FA"/>
+                  </linearGradient>
+                  <linearGradient id="scPinkCyanFill" gradientUnits="userSpaceOnUse" x1="0" y1="12" x2="0" y2="90">
+                    <stop offset="0%" stop-color="#B8A4F5" stop-opacity="0.32"/>
+                    <stop offset="100%" stop-color="#B8A4F5" stop-opacity="0.0"/>
+                  </linearGradient>
+                </defs>
+                <g class="mini-eq-grid">
+                  <line x1="0" y1="14" x2="0" y2="82"/>
+                  <line x1="120" y1="14" x2="120" y2="82"/>
+                  <line x1="240" y1="14" x2="240" y2="82"/>
+                  <line x1="360" y1="14" x2="360" y2="82"/>
+                  <line x1="0" y1="48" x2="360" y2="48" stroke-opacity="0.25"/>
+                </g>
+                <path id="miniEqArea" fill="url(#scPinkCyanFill)" d=""/>
+                <path id="miniEqLine" fill="none" stroke="url(#scPinkCyanLine)" stroke-width="2.6" stroke-linecap="round" d=""/>
+              </svg>
+            </div>
+
+            <div class="eq-pill-grid" id="fxPresetPills">
+              <button class="eq-pill-btn" data-preset="SoundcoreSignature">Đặc trưng của Anker</button>
+              <button class="eq-pill-btn" data-preset="Acoustic">Âm thanh tự nhiên</button>
+              <button class="eq-pill-btn" data-preset="BassBooster">Tăng âm trầm</button>
+              <button class="eq-pill-btn" data-preset="BassReducer">Giảm âm trầm</button>
+              <button class="eq-pill-btn" data-preset="Classical">Cổ điển</button>
+              <button class="eq-pill-btn more-btn" id="openAllPresetsBtn">Thêm &rsaquo;</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Custom EQ Entry Card (Exact Screenshot #4 & #5) -->
+        <div class="sc-card fx-card clickable" id="openCustomEqBtn">
+          <div class="fx-card-header">
+            <div class="fx-head-left">
+              <span class="fx-icon">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+                  <line x1="6" y1="4" x2="6" y2="20"/>
+                  <line x1="12" y1="4" x2="12" y2="20"/>
+                  <line x1="18" y1="4" x2="18" y2="20"/>
+                  <circle cx="6" cy="10" r="1.8" fill="currentColor"/>
+                  <circle cx="12" cy="15" r="1.8" fill="currentColor"/>
+                  <circle cx="18" cy="8" r="1.8" fill="currentColor"/>
+                </svg>
+              </span>
+              <div>
+                <div class="fx-title-row">
+                  <span class="fx-title">EQ tùy chỉnh</span>
+                  <span class="muted-chev">&rsaquo;</span>
+                </div>
+                <div class="fx-sub" id="fxCustomEqSub">Tùy chỉnh 8 dải tần</div>
+              </div>
+            </div>
+            <span class="sc-radio" id="fxCustomRadio"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- SCREEN 3B: EQ TÙY CHỈNH 8 DẢI TẦN                     -->
+    <!-- ===================================================== -->
+    <section class="screen" id="screen-custom-eq">
+      <header class="top-bar centered">
+        <button class="bar-icon-btn" id="customEqBackBtn" aria-label="Quay lại">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+        </button>
+        <h2 class="top-bar-title">EQ tùy chỉnh</h2>
+        <button class="text-action-btn" id="customEqResetBtn">Đặt lại</button>
+      </header>
+
+      <div class="screen-body custom-eq-body">
+        <div class="sc-card">
+          <div class="custom-eq-svg-wrap">
+            <svg id="fullEqSvg" viewBox="0 0 370 156" aria-label="Đồ thị EQ 8 dải tần kéo thả">
+              <defs>
+                <linearGradient id="fullPinkCyanLine" gradientUnits="userSpaceOnUse" x1="28" y1="0" x2="356" y2="0">
+                  <stop offset="0%" stop-color="#E25CE3"/>
+                  <stop offset="50%" stop-color="#B8A4F5"/>
+                  <stop offset="100%" stop-color="#47E6FA"/>
+                </linearGradient>
+                <linearGradient id="fullPinkCyanFill" gradientUnits="userSpaceOnUse" x1="0" y1="14" x2="0" y2="146">
+                  <stop offset="0%" stop-color="#E25CE3" stop-opacity="0.28"/>
+                  <stop offset="100%" stop-color="#47E6FA" stop-opacity="0.0"/>
+                </linearGradient>
+              </defs>
+              <g class="full-eq-grid">
+                <line x1="28" y1="16" x2="356" y2="16"/>
+                <line x1="28" y1="47" x2="356" y2="47"/>
+                <line x1="28" y1="78" x2="356" y2="78" class="zero"/>
+                <line x1="28" y1="109" x2="356" y2="109"/>
+                <line x1="28" y1="140" x2="356" y2="140"/>
+              </g>
+              <g class="full-eq-axis">
+                <text x="2" y="20">+12</text>
+                <text x="5" y="51">+6</text>
+                <text x="11" y="82">0</text>
+                <text x="7" y="113">-6</text>
+                <text x="3" y="144">-12</text>
+              </g>
+              <path id="fullEqArea" fill="url(#fullPinkCyanFill)" d=""/>
+              <path id="fullEqLine" fill="none" stroke="url(#fullPinkCyanLine)" stroke-width="2.8" stroke-linecap="round" d=""/>
+              <g id="fullEqHandles"></g>
+            </svg>
+          </div>
+
+          <div class="eq-sliders-8" id="eqSliders8"></div>
+        </div>
+
+        <div class="sc-card">
+          <div class="settings-row-head">
+            <span class="section-subtitle">Hồ sơ EQ của tôi</span>
+            <button class="pill-btn cyan small" id="saveCustomProfileBtn">+ Lưu mới</button>
+          </div>
+          <div class="custom-profiles-wrap" id="customProfilesWrap"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- SCREEN 4: ĐIỀU KHIỂN CẢM ỨNG (Reference #6)           -->
+    <!-- ===================================================== -->
+    <section class="screen" id="screen-controls">
+      <header class="top-bar centered">
+        <button class="bar-icon-btn" id="controlsBackBtn" aria-label="Quay lại">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+        </button>
+        <h2 class="top-bar-title">Điều khiển</h2>
+        <button class="text-action-btn" id="resetControlsBtn" title="Khôi phục mặc định">Mặc định</button>
+      </header>
+
+      <div class="screen-body controls-body">
+        <div class="touch-art-stage">
+          <img id="touchBudsImg" src="assets/r60i_touch_left.png" alt="Điều khiển cảm ứng tai trái / phải" />
+        </div>
+
+        <div class="lr-segment" id="lrSegment">
+          <button class="lr-seg-btn active" data-side="left">Trái</button>
+          <button class="lr-seg-btn" data-side="right">Phải</button>
+        </div>
+
+        <div class="section-kicker">Âm thanh</div>
+        <div class="gesture-cards-stack" id="gestureCardsStack"></div>
+
+        <!-- Mode cycle options (for R50i NC) -->
+        <div class="sc-card hidden" id="controlsCycleCard">
+          <div class="section-subtitle" style="margin-bottom:8px">Chế độ trong vòng lặp chuyển đổi</div>
+          <div class="cycle-row-list">
+            <label class="cycle-row"><span>Chống ồn</span><input type="checkbox" class="sc-switch" id="cycleNcSw" /></label>
+            <label class="cycle-row"><span>Xuyên âm</span><input type="checkbox" class="sc-switch" id="cycleTransSw" /></label>
+            <label class="cycle-row"><span>Bình thường</span><input type="checkbox" class="sc-switch" id="cycleNormalSw" /></label>
+          </div>
+        </div>
+
+        <div class="section-kicker muted-note">Gọi điện (Không điều chỉnh được)</div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- SCREEN 5: CÀI ĐẶT & THIẾT BỊ (Gear icon)              -->
+    <!-- ===================================================== -->
+    <section class="screen" id="screen-settings">
+      <header class="top-bar centered">
+        <button class="bar-icon-btn" id="settingsBackBtn" aria-label="Quay lại">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+        </button>
+        <h2 class="top-bar-title">Cài đặt</h2>
+        <div class="bar-spacer"></div>
+      </header>
+
+      <div class="screen-body settings-body">
+        <!-- Dual Connections -->
+        <div class="sc-card" id="setDualCard">
+          <div class="set-row">
+            <div>
+              <div class="set-title">Kết nối kép</div>
+              <div class="set-sub">Kết nối đồng thời 2 thiết bị Bluetooth</div>
+            </div>
+            <input type="checkbox" class="sc-switch" id="setDualSwitch" />
+          </div>
+          <div class="dual-list" id="setDualList"></div>
+        </div>
+
+        <!-- Audio & Safety -->
+        <div class="sc-card">
+          <div class="set-row hidden" id="setLdacRow">
+            <div>
+              <div class="set-title">Chế độ âm thanh LDAC</div>
+              <div class="set-sub">Chất lượng Hi-Res (tiêu tốn pin hơn)</div>
+            </div>
+            <input type="checkbox" class="sc-switch" id="setLdacSwitch" />
+          </div>
+
+          <div class="hidden" id="setLimitVolWrap">
+            <div class="set-row">
+              <div>
+                <div class="set-title">Âm lượng an toàn</div>
+                <div class="set-sub">Giới hạn mức âm lượng tối đa (dB)</div>
+              </div>
+              <input type="checkbox" class="sc-switch" id="setLimitVolSwitch" />
+            </div>
+            <div class="limit-slider-box" id="setLimitVolDetails">
+              <div class="slider-top">
+                <span>Mức tối đa</span>
+                <strong class="cyan-text" id="setLimitVolText">90 dB</strong>
+              </div>
+              <input type="range" class="sc-range" id="setLimitVolSlider" min="75" max="100" step="5" value="90" />
+            </div>
+          </div>
+
+          <div class="set-row">
+            <div>
+              <div class="set-title">Tự động tắt nguồn</div>
+              <div class="set-sub">Khi không phát nhạc</div>
+            </div>
+            <select class="sc-select" id="setAutoOffSelect">
+              <option value="disabled">Không tắt</option>
+              <option value="10m">10 phút</option>
+              <option value="20m">20 phút</option>
+              <option value="30m">30 phút</option>
+              <option value="60m">60 phút</option>
+            </select>
+          </div>
+
+          <div class="set-row">
+            <div>
+              <div class="set-title">Âm báo chạm cảm ứng</div>
+            </div>
+            <input type="checkbox" class="sc-switch" id="setTouchToneSwitch" />
+          </div>
+
+          <div class="set-row">
+            <div>
+              <div class="set-title">Lời nhắc pin yếu</div>
+            </div>
+            <input type="checkbox" class="sc-switch" id="setLowBatSwitch" />
+          </div>
+        </div>
+
+        <!-- Windows PC Integration -->
+        <div class="sc-card">
+          <div class="set-row">
+            <div>
+              <div class="set-title">Ghim cửa sổ luôn nổi trên cùng</div>
+              <div class="set-sub">Giữ Soundcore PC gọn ở góc màn hình khi làm việc</div>
+            </div>
+            <input type="checkbox" class="sc-switch" id="setPinSwitch" />
+          </div>
+
+          <div class="set-row">
+            <div>
+              <div class="set-title">Phím tắt toàn cục trên Windows</div>
+              <div class="set-sub">Ctrl+Alt+A: Đổi Chống ồn/Xuyên âm · Ctrl+Alt+S: Ẩn/Hiện app</div>
+            </div>
+            <input type="checkbox" class="sc-switch" id="setHotkeysSwitch" />
+          </div>
+
+          <div class="set-row">
+            <div>
+              <div class="set-title">Tự khởi động cùng Windows</div>
+              <div class="set-sub">Chạy gọn trong khay hệ thống khi mở máy</div>
+            </div>
+            <input type="checkbox" class="sc-switch" id="setAutostartSwitch" />
+          </div>
+        </div>
+
+        <!-- Device Information -->
+        <div class="sc-card">
+          <div class="section-subtitle" style="margin-bottom:8px">Thông tin thiết bị</div>
+          <div class="info-kv-list" id="setInfoList"></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ===================================================== -->
+  <!-- BOTTOM SHEET OVERLAY (ANC Mode / Presets / Gestures)  -->
+  <!-- ===================================================== -->
+  <div class="sheet-backdrop hidden" id="sheetBackdrop">
+    <div class="sheet-panel" id="sheetPanel">
+      <div class="sheet-grabber"></div>
+      <div class="sheet-head">
+        <h3 id="sheetTitle">Chọn tùy chọn</h3>
+        <button class="sheet-close-btn" id="sheetCloseBtn">×</button>
+      </div>
+      <div class="sheet-content" id="sheetContent"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
