@@ -3,6 +3,11 @@
   <h1>Soundcore PC</h1>
   <p><strong>Giao diện Windows chuẩn app di động cho tai nghe Anker Soundcore (R60i NC, R50i NC và 40+ dòng khác)</strong></p>
   <p><em>An unofficial, mobile-inspired Windows desktop companion UI for Anker Soundcore earbuds &amp; headphones, powered by <a href="https://github.com/Oppzippy/OpenSCQ30">OpenSCQ30</a>.</em></p>
+  <p>
+    <a href="https://github.com/dao-phu-cuong/soundcore-pc-ui/releases/download/v2.0.0/SoundcorePC.exe"><strong>⬇ Tải nhanh SoundcorePC.exe (v2.0.0 - 21.3 MB)</strong></a>
+    &nbsp;•&nbsp;
+    <a href="https://dao-phu-cuong.github.io"><strong>🚀 Kho toàn bộ App Free (dao-phu-cuong.github.io)</strong></a>
+  </p>
 </div>
 
 > **Tuyên bố miễn trừ trách nhiệm / Disclaimer:**  
